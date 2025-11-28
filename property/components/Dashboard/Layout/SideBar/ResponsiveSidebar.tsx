@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import DesktopSidebar from './DesktopSidebar';
-import MobileSidebar from './MobileSidebar';
+import React, { useState, useEffect } from "react";
+import DesktopSidebar from "./DesktopSidebar";
+import MobileSidebar from "./MobileSidebar";
 
 interface ResponsiveSidebarProps {
   currentPath?: string;
@@ -11,57 +11,34 @@ interface ResponsiveSidebarProps {
   onMobileMenuToggle?: (isOpen: boolean) => void;
 }
 
-const ResponsiveSidebar: React.FC<ResponsiveSidebarProps> = ({ 
-  currentPath = '/dashboard',
+const ResponsiveSidebar: React.FC<ResponsiveSidebarProps> = ({
+  currentPath = "/dashboard",
   onNavigate,
   isMobileMenuOpen = false,
-  onMobileMenuToggle
+  onMobileMenuToggle,
 }) => {
   const [isMobile, setIsMobile] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(isMobileMenuOpen);
 
-  // Check if device is mobile
   useEffect(() => {
-    const checkMobile = () => {
-      const mobile = window.innerWidth < 768;
-      setIsMobile(mobile);
-    };
-    
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    
-    return () => window.removeEventListener('resize', checkMobile);
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
-
-  // Sync internal state with external prop
-  useEffect(() => {
-    setMobileMenuOpen(isMobileMenuOpen);
-  }, [isMobileMenuOpen]);
-
-  const handleMobileClose = () => {
-    setMobileMenuOpen(false);
-    if (onMobileMenuToggle) {
-      onMobileMenuToggle(false);
-    }
-  };
 
   return (
     <>
-      {/* Desktop Sidebar - Hidden on mobile */}
       {!isMobile && (
-        <aside className="hidden md:block">
-          <DesktopSidebar 
-            currentPath={currentPath}
-            onNavigate={onNavigate}
-          />
-        </aside>
+        <DesktopSidebar
+          currentPath={currentPath}
+          onNavigate={onNavigate}
+        />
       )}
 
-      {/* Mobile Sidebar - Only on mobile */}
       {isMobile && (
         <MobileSidebar
-          isOpen={mobileMenuOpen}
-          onClose={handleMobileClose}
+          isOpen={isMobileMenuOpen}
+          onClose={() => onMobileMenuToggle?.(false)}
           currentPath={currentPath}
           onNavigate={onNavigate}
         />

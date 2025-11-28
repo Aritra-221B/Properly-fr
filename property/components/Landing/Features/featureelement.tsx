@@ -128,7 +128,7 @@ const Feature108 = ({
                 <Image
                   src="/images/house.jpeg"
                   alt="feature image"
-                  width={20}
+                  width={2000}
                   height={20}
                   className="rounded-5xl"
                 />
