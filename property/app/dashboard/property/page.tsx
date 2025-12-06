@@ -1,5 +1,5 @@
-import Properties from '@/components/Dashboard/property/properties';
+import PropertyPage from '@/components/Dashboard/property/Property';
 
-export default function PropertyPage() {
-    return <Properties />;
+export default function PropertyRoute() {
+    return <PropertyPage />;
 }
